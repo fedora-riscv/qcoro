@@ -3,7 +3,7 @@
 %global tests 1
 
 Name: qcoro
-Version: 0.2.0
+Version: 0.3.0
 Release: 1%{?dist}
 
 License: MIT
@@ -24,9 +24,6 @@ BuildRequires: cmake(Qt5Concurrent)
 BuildRequires: cmake(Qt5Test)
 BuildRequires: dbus-x11
 %endif
-
-# https://github.com/danvratil/qcoro/pull/17
-Patch100: %{name}-add-soversion.patch
 
 %description
 The QCoro library provides set of tools to make use of the C++20 coroutines
@@ -78,5 +75,8 @@ Requires: %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 %{_libdir}/lib%{appname}*.so
 
 %changelog
+* Mon Oct 25 2021 Vitaly Zaitsev <vitaly@easycoding.org> - 0.3.0-1
+- Updated to version 0.3.0.
+
 * Sat Oct 02 2021 Vitaly Zaitsev <vitaly@easycoding.org> - 0.2.0-1
 - Initial SPEC release.

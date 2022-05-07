@@ -1,4 +1,3 @@
-%undefine __cmake_in_source_build
 %global use_qt5 1
 %global use_qt6 1
 
@@ -15,13 +14,16 @@ coroutine is co_awaiting, the Qt event loop runs as usual, meaning that your
 application remains responsive.}
 
 Name: qcoro
-Version: 0.4.0
-Release: 4%{?dist}
+Version: 0.5.1
+Release: 1%{?dist}
 
 License: MIT
 Summary: C++ Coroutines for Qt
 URL: https://github.com/danvratil/%{name}
 Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+
+# https://github.com/danvratil/qcoro/commit/afa8824d941731d85116e0d08d619581939af734
+Patch100: %{name}-tests-fixes.patch
 
 %if 0%{?use_qt5}
 BuildRequires: cmake(Qt5Concurrent)
@@ -125,13 +127,13 @@ popd
 %check
 %if 0%{?use_qt5}
 pushd %{qt5_build_dir}
-%ctest --timeout 3600 --exclude-regex '(qcoroprocess|qcoroabstractsocket|qcorolocalsocket)'
+%ctest --timeout 3600
 popd
 %endif
 
 %if 0%{?use_qt6}
 pushd %{qt6_build_dir}
-%ctest --timeout 3600 --exclude-regex '(qcoroprocess|qcoroabstractsocket|qcorolocalsocket)'
+%ctest --timeout 3600
 popd
 %endif
 
@@ -145,6 +147,7 @@ popd
 %{_includedir}/%{name}5/
 %{_libdir}/cmake/%{appname}5*/
 %{_libdir}/lib%{appname}5*.so
+%{_libdir}/qt5/mkspecs/modules/qt_%{appname}*.pri
 %endif
 
 %if 0%{?use_qt6}
@@ -157,9 +160,13 @@ popd
 %{_includedir}/%{name}6/
 %{_libdir}/cmake/%{appname}6*/
 %{_libdir}/lib%{appname}6*.so
+%{_libdir}/qt6/mkspecs/modules/qt_%{appname}*.pri
 %endif
 
 %changelog
+* Sat May 07 2022 Vitaly Zaitsev <vitaly@easycoding.org> - 0.5.1-1
+- Updated to version 0.5.1.
+
 * Wed Mar 16 2022 Vitaly Zaitsev <vitaly@easycoding.org> - 0.4.0-4
 - Enabled s390x build.
 

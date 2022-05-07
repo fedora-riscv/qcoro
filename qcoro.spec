@@ -57,6 +57,7 @@ Obsoletes: %{name} < %{?epoch:%{epoch}:}%{version}-%{release}
 %package qt5-devel
 Summary: Development files for %{appname} (Qt 5 version)
 Requires: %{name}-qt5%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires: qt5-qtbase-devel%{?_isa}
 Provides: %{name}-devel = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes: %{name}-devel < %{?epoch:%{epoch}:}%{version}-%{release}
 
@@ -71,6 +72,7 @@ Summary: C++ Coroutines for Qt 6
 %package qt6-devel
 Summary: Development files for %{appname} (Qt 6 version)
 Requires: %{name}-qt6%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires: qt6-qtbase-devel%{?_isa}
 
 %description qt6 %_description
 %description qt6-devel %_description

@@ -14,7 +14,7 @@ coroutine is co_awaiting, the Qt event loop runs as usual, meaning that your
 application remains responsive.}
 
 Name: qcoro
-Version: 0.5.1
+Version: 0.6.0
 Release: 1%{?dist}
 
 License: MIT
@@ -22,14 +22,12 @@ Summary: C++ Coroutines for Qt
 URL: https://github.com/danvratil/%{name}
 Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-# https://github.com/danvratil/qcoro/commit/afa8824d941731d85116e0d08d619581939af734
-Patch100: %{name}-tests-fixes.patch
-
 %if 0%{?use_qt5}
 BuildRequires: cmake(Qt5Concurrent)
 BuildRequires: cmake(Qt5Core)
 BuildRequires: cmake(Qt5DBus)
 BuildRequires: cmake(Qt5Test)
+BuildRequires: cmake(Qt5WebSockets)
 BuildRequires: cmake(Qt5Widgets)
 %endif
 
@@ -38,6 +36,7 @@ BuildRequires: cmake(Qt6Concurrent)
 BuildRequires: cmake(Qt6Core)
 BuildRequires: cmake(Qt6DBus)
 BuildRequires: cmake(Qt6Test)
+BuildRequires: cmake(Qt6WebSockets)
 BuildRequires: cmake(Qt6Widgets)
 %endif
 
@@ -166,6 +165,9 @@ popd
 %endif
 
 %changelog
+* Sat Jul 09 2022 Marc Deop <marcdeop@fedoraproject.org> - 0.6.0-1
+- 0.6.0
+
 * Sat May 07 2022 Vitaly Zaitsev <vitaly@easycoding.org> - 0.5.1-1
 - Updated to version 0.5.1.
 

@@ -15,7 +15,7 @@ application remains responsive.}
 
 Name: qcoro
 Version: 0.6.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: MIT
 Summary: C++ Coroutines for Qt
@@ -165,6 +165,9 @@ popd
 %endif
 
 %changelog
+* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.6.0-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
 * Sat Jul 09 2022 Marc Deop <marcdeop@fedoraproject.org> - 0.6.0-1
 - 0.6.0
 

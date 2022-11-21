@@ -47,6 +47,7 @@ BuildRequires: cmake(Qt6Test)
 BuildRequires: cmake(Qt6WebSockets)
 BuildRequires: cmake(Qt6Widgets)
 # For tests only: https://github.com/danvratil/qcoro/issues/139
+BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: qt6-qtbase-private-devel
 %endif
 

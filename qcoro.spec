@@ -150,7 +150,7 @@ popd
 
 %if 0%{?use_qt6}
 pushd %{qt6_build_dir}
-%ctest --timeout 3600
+%ctest --timeout 3600 --exclude-regex 'qcoroimageprovider'
 popd
 %endif
 

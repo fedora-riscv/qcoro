@@ -1,3 +1,0 @@
-# qcoro
-
-The qcoro package

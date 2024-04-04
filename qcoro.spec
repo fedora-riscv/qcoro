@@ -15,7 +15,7 @@ application remains responsive.}
 
 Name: qcoro
 Version: 0.10.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 
 License: MIT
 Summary: C++ Coroutines for Qt
@@ -181,6 +181,9 @@ popd
 %endif
 
 %changelog
+* Thu Apr 04 2024 Jan Grulich <jgrulich@redhat.com> - 0.10.0-5
+- Rebuild (qt6)
+
 * Fri Feb 16 2024 Jan Grulich <jgrulich@redhat.com> - 0.10.0-4
 - Rebuild (qt6)
 

@@ -14,8 +14,8 @@ coroutine is co_awaiting, the Qt event loop runs as usual, meaning that your
 application remains responsive.}
 
 Name: qcoro
-Version: 0.11.0
-Release: 2%{?dist}
+Version: 0.12.0
+Release: 3%{?dist}
 
 License: MIT
 Summary: C++ Coroutines for Qt
@@ -181,7 +181,16 @@ popd
 %endif
 
 %changelog
-* Mon Apr 14 2025 Jan Grulich <jgrulich@redhat.com> - 0.11.0-2
+* Tue Sep 30 2025 Jan Grulich <jgrulich@redhat.com> - 0.12.0-3
+- Rebuild (qt6)
+
+* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 0.12.0-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
+
+* Sat Apr 05 2025 Marie Loise Nolden <loise@kde.org> - 0.12.0-1
+- 0.12.0
+
+* Tue Mar 25 2025 Jan Grulich <jgrulich@redhat.com> - 0.11.0-2
 - Rebuild (qt6)
 
 * Thu Feb 06 2025 Marc Deop i Argemí <marcdeop@fedoraproject.org> - 0.11.0-1

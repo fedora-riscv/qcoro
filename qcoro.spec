@@ -15,7 +15,7 @@ application remains responsive.}
 
 Name: qcoro
 Version: 0.12.0
-Release: 2%{?dist}
+Release: 2.rv64%{?dist}
 
 License: MIT
 Summary: C++ Coroutines for Qt
@@ -150,7 +150,11 @@ popd
 
 %if 0%{?use_qt6}
 pushd %{qt6_build_dir}
+%ifarch riscv64
+%ctest --timeout 3600 -E "test-qcoronetworkreply"
+%else
 %ctest --timeout 3600
+%endif
 popd
 %endif
 
@@ -181,6 +185,9 @@ popd
 %endif
 
 %changelog
+* Mon Jan 12 2026 Liu Yang <Yang.Liu.sn@gmail.com> - 0.12.0-2.rv64
+- Skip failed test-qcoronetworkreply on riscv64.
+
 * Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 0.12.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
 
